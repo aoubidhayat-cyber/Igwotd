@@ -1,25 +1,4 @@
-
-name: Build DroidFish APK
-
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout DroidFish
-        uses: actions/checkout@v4
-        with:
-          repository: peterosterlund2/droidfish
-          ref: master
-          path: droidfish
-
-      - name: Setup Java
+      - name: Setup Java 17 for Android SDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -31,14 +10,8 @@ jobs:
       - name: Install NDK
         run: sdkmanager "ndk;21.4.7075529"
 
-      - name: Build APK
-        working-directory: droidfish
-        run: |
-          chmod +x gradlew
-          ./gradlew :DroidFishApp:assembleDebug --no-daemon
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - name: Setup Java 11 for Gradle
+        uses: actions/setup-java@v4
         with:
-          name: DroidFish-APK
-          path: droidfish/DroidFishApp/build/outputs/apk/debug/*.apk
+          distribution: temurin
+          java-version: '11'
